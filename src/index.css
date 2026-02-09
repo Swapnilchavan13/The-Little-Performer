@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Color palette matched to TLP logo - blue, yellow, coral, purple */
+    --background: 45 40% 98%;
+    --foreground: 220 25% 20%;
+
+    --card: 45 45% 99%;
+    --card-foreground: 220 25% 20%;
+
+    --popover: 45 45% 99%;
+    --popover-foreground: 220 25% 20%;
+
+    /* Sky blue from logo - primary action color */
+    --primary: 205 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft lavender/purple from logo */
+    --secondary: 270 40% 85%;
+    --secondary-foreground: 270 35% 30%;
+
+    /* Warm cream for muted elements */
+    --muted: 45 35% 94%;
+    --muted-foreground: 220 15% 45%;
+
+    /* Golden yellow from logo - accent */
+    --accent: 45 85% 60%;
+    --accent-foreground: 45 60% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 205 70% 55%;
+
+    --radius: 1rem;
+
+    /* Custom TLP colors from logo */
+    --tlp-blue: 205 70% 55%;
+    --tlp-blue-light: 205 75% 92%;
+    --tlp-yellow: 45 85% 60%;
+    --tlp-yellow-light: 45 90% 88%;
+    --tlp-coral: 10 75% 60%;
+    --tlp-coral-light: 10 80% 92%;
+    --tlp-purple: 270 45% 60%;
+    --tlp-purple-light: 270 50% 92%;
+    --tlp-cream: 45 40% 96%;
+    --tlp-charcoal: 220 25% 25%;
+    --tlp-warm-white: 45 45% 99%;
+    --tlp-sage: 150 30% 45%;
+    --tlp-sage-light: 150 35% 90%;
+    --tlp-gold: 40 80% 50%;
+    --tlp-gold-light: 40 85% 88%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(45 40% 98%) 0%, hsl(205 75% 96%) 50%, hsl(45 90% 95%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(45 45% 99%) 0%, hsl(45 40% 96%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(205 70% 55%) 0%, hsl(205 65% 48%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 25% 20% / 0.08);
+    --shadow-card: 0 8px 30px -8px hsl(220 25% 20% / 0.1);
+    --shadow-hover: 0 12px 40px -12px hsl(220 25% 20% / 0.15);
+
+    /* Sidebar (keeping defaults) */
+    --sidebar-background: 45 40% 98%;
+    --sidebar-foreground: 220 25% 25%;
+    --sidebar-primary: 205 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 40% 85%;
+    --sidebar-accent-foreground: 270 35% 30%;
+    --sidebar-border: 220 20% 88%;
+    --sidebar-ring: 205 70% 55%;
+  }
+
+  .dark {
+    --background: 220 25% 10%;
+    --foreground: 45 40% 96%;
+
+    --card: 220 22% 14%;
+    --card-foreground: 45 40% 96%;
+
+    --popover: 220 22% 14%;
+    --popover-foreground: 45 40% 96%;
+
+    --primary: 205 65% 55%;
+    --primary-foreground: 220 25% 10%;
+
+    --secondary: 270 30% 30%;
+    --secondary-foreground: 270 40% 85%;
+
+    --muted: 220 20% 20%;
+    --muted-foreground: 45 30% 65%;
+
+    --accent: 45 70% 50%;
+    --accent-foreground: 45 40% 96%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 205 65% 55%;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 45 40% 96%;
+    --sidebar-primary: 205 65% 55%;
+    --sidebar-primary-foreground: 220 25% 10%;
+    --sidebar-accent: 270 30% 30%;
+    --sidebar-accent-foreground: 270 40% 85%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 205 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    @apply text-foreground font-medium tracking-tight;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-5 py-16 md:px-8 md:py-24 lg:px-12 lg:py-32;
+  }
+
+  .container-narrow {
+    @apply max-w-5xl mx-auto;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-cta {
+    background: var(--gradient-cta);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Gentle fade in animation */
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  /* Stagger children animation */
+  .stagger-children > * {
+    opacity: 0;
+    animation: fadeInUp 0.5s ease-out forwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+}
+
+@layer utilities {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
